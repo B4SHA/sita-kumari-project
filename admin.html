@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin — Registrations</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f4f6fb;
+      padding:20px;
+    }
+    h2{ margin-bottom:15px; }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      background:white;
+    }
+    th,td{
+      padding:10px;
+      border:1px solid #ddd;
+    }
+    th{
+      background:#1e3a8a;
+      color:white;
+    }
+    tr:nth-child(even){ background:#f9f9f9; }
+    .topbar{margin-bottom:15px;}
+    .reload{
+      padding:6px 10px;
+      cursor:pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topbar">
+    <h2>Registrations</h2>
+    <button class="reload" onclick="loadData()">Reload</button>
+  </div>
+
+  <table id="table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>City</th>
+        <th>Created</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+ const API = "https://api.sheetbest.com/sheets/b8a87efe-d430-4782-9395-083dc2b484ff";
+
+  // 👆 replace with your real sheet.best link
+
+  async function loadData() {
+    try {
+      const res = await fetch(API);
+      const data = await res.json();
+
+      const tbody = document.querySelector("#table tbody");
+      tbody.innerHTML = "";
+
+      data.forEach(row => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${row.name || ""}</td>
+            <td>${row.phone || ""}</td>
+            <td>${row.city || ""}</td>
+            <td>${row.createdAt || ""}</td>
+          </tr>
+        `;
+      });
+
+    } catch (err) {
+      alert("Could not load data. Check API link.");
+    }
+  }
+
+  loadData();
+  </script>
+
+</body>
+</html>

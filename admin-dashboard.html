@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Subham Developers</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .admin-header {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .admin-header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .admin-user {
+            color: #ffffff;
+            margin-right: 1rem;
+        }
+
+        .logout-btn, .download-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .download-btn {
+            background-color: #16a34a;
+            color: #ffffff;
+        }
+
+        .download-btn:hover {
+            background-color: #22c55e;
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background-color: #dc2626;
+            color: #ffffff;
+        }
+
+        .logout-btn:hover {
+            background-color: #ef4444;
+            transform: translateY(-2px);
+        }
+
+        .admin-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background-color: #ffffff;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0 0 0.5rem 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-card .stat-value {
+            color: #1e3a8a;
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .registrations-table-container {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .table-header h2 {
+            color: #1e3a8a;
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background-color: #f9fafb;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            color: #1e3a8a;
+            font-weight: 600;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            color: #333;
+        }
+
+        tr:hover {
+            background-color: #f9fafb;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .action-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .action-call {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+
+        .action-whatsapp {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+
+        .action-email {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        @media (max-width: 768px) {
+            .admin-header-content {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .admin-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .admin-container {
+                padding: 0 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-header">
+        <div class="admin-header-content">
+            <h1>Admin Dashboard - Subham Developers</h1>
+            <div class="admin-actions">
+                <span class="admin-user" id="admin-username"></span>
+                <button class="download-btn" id="download-excel">Download Excel</button>
+                <button class="logout-btn" id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Registrations</h3>
+                <p class="stat-value" id="total-registrations">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Call Actions</h3>
+                <p class="stat-value" id="call-count">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>WhatsApp Actions</h3>
+                <p class="stat-value" id="whatsapp-count">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Email Actions</h3>
+                <p class="stat-value" id="email-count">0</p>
+            </div>
+        </div>
+
+        <div class="registrations-table-container">
+            <div class="table-header">
+                <h2>All Registrations</h2>
+            </div>
+            <div id="registrations-table-container">
+                <table id="registrations-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Mobile</th>
+                            <th>City/Village</th>
+                            <th>Action</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="registrations-tbody">
+                        <tr>
+                            <td colspan="6" class="no-data">No registrations found</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        // Check if user is logged in
+        const isLoggedIn = sessionStorage.getItem('adminLoggedIn');
+        const username = sessionStorage.getItem('adminUsername');
+
+        if (!isLoggedIn || isLoggedIn !== 'true') {
+            window.location.href = 'admin-login.html';
+        }
+
+        if (username) {
+            document.getElementById('admin-username').textContent = `Welcome, ${username}`;
+        }
+
+        // Load registrations
+        function loadRegistrations() {
+            const registrations = JSON.parse(localStorage.getItem('registrations') || '[]');
+            const tbody = document.getElementById('registrations-tbody');
+            
+            // Update stats
+            document.getElementById('total-registrations').textContent = registrations.length;
+            document.getElementById('call-count').textContent = registrations.filter(r => r.action === 'call').length;
+            document.getElementById('whatsapp-count').textContent = registrations.filter(r => r.action === 'whatsapp').length;
+            document.getElementById('email-count').textContent = registrations.filter(r => r.action === 'email').length;
+
+            if (registrations.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="no-data">No registrations found</td></tr>';
+                return;
+            }
+
+            // Sort by date (newest first)
+            registrations.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+            tbody.innerHTML = registrations.map(reg => {
+                const date = new Date(reg.timestamp);
+                const formattedDate = date.toLocaleString('en-IN', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                let actionBadge = '';
+                if (reg.action === 'call') {
+                    actionBadge = '<span class="action-badge action-call">Call</span>';
+                } else if (reg.action === 'whatsapp') {
+                    actionBadge = '<span class="action-badge action-whatsapp">WhatsApp</span>';
+                } else if (reg.action === 'email') {
+                    actionBadge = '<span class="action-badge action-email">Email</span>';
+                }
+
+                return `
+                    <tr>
+                        <td>${reg.id}</td>
+                        <td>${reg.name}</td>
+                        <td>${reg.mobile}</td>
+                        <td>${reg.city}</td>
+                        <td>${actionBadge}</td>
+                        <td>${formattedDate}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Download as Excel
+        document.getElementById('download-excel').addEventListener('click', () => {
+            const registrations = JSON.parse(localStorage.getItem('registrations') || '[]');
+            
+            if (registrations.length === 0) {
+                alert('No registrations to download');
+                return;
+            }
+
+            // Prepare data for Excel
+            const excelData = registrations.map(reg => {
+                const date = new Date(reg.timestamp);
+                return {
+                    'ID': reg.id,
+                    'Name': reg.name,
+                    'Mobile': reg.mobile,
+                    'City/Village': reg.city,
+                    'Action': reg.action,
+                    'Date & Time': date.toLocaleString('en-IN')
+                };
+            });
+
+            // Create workbook
+            const wb = XLSX.utils.book_new();
+            const ws = XLSX.utils.json_to_sheet(excelData);
+            XLSX.utils.book_append_sheet(wb, ws, 'Registrations');
+
+            // Generate filename with current date
+            const now = new Date();
+            const filename = `Subham_Developers_Registrations_${now.getFullYear()}_${String(now.getMonth() + 1).padStart(2, '0')}_${String(now.getDate()).padStart(2, '0')}.xlsx`;
+
+            // Download
+            XLSX.writeFile(wb, filename);
+        });
+
+        // Logout
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            sessionStorage.removeItem('adminLoggedIn');
+            sessionStorage.removeItem('adminUsername');
+            window.location.href = 'admin-login.html';
+        });
+
+        // Load registrations on page load
+        loadRegistrations();
+
+        // Refresh every 30 seconds to check for new registrations
+        setInterval(loadRegistrations, 30000);
+    </script>
+</body>
+</html>
+
